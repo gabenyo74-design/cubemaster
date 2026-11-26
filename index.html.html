@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CubeMaster | Le monde du Rubik's Cube</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #10131d;
+            color: white;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #181d2b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #30374b;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #55e6a5;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #55e6a5;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: radial-gradient(circle, #29344b, #10131d 70%);
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #55e6a5;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #c0c8d8;
+        }
+
+        .button {
+            display: inline-block;
+            background: #55e6a5;
+            color: #10131d;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .button:hover {
+            background: #7cf5bd;
+        }
+
+        .cube {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            width: 145px;
+            margin: 35px auto;
+            transform: rotate(-8deg);
+        }
+
+        .cube div {
+            aspect-ratio: 1;
+            border-radius: 5px;
+            border: 3px solid #10131d;
+        }
+
+        .white { background: #f8f8f8; }
+        .yellow { background: #ffda44; }
+        .red { background: #ff5252; }
+        .blue { background: #4285ff; }
+        .green { background: #55e6a5; }
+        .orange { background: #ff963d; }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #1b2131;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #30374b;
+        }
+
+        .card h3 {
+            color: #55e6a5;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #c0c8d8;
+        }
+
+        .timer-box {
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            background: #1b2131;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #30374b;
+        }
+
+        #timer {
+            font-size: clamp(45px, 10vw, 75px);
+            font-weight: bold;
+            margin: 20px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .secondary {
+            background: #30374b;
+            color: white;
+        }
+
+        .secondary:hover {
+            background: #414b64;
+        }
+
+        #scramble {
+            margin: 20px 0;
+            color: #55e6a5;
+            font-size: 20px;
+            min-height: 60px;
+        }
+
+        .record {
+            text-align: center;
+            color: #c0c8d8;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #181d2b;
+            color: #929bb0;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🧊 CubeMaster</div>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#apprendre">Apprendre</a>
+            <a href="#formules">Formules</a>
+            <a href="#chrono">Chronomètre</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="accueil">
+            <h1>Entre dans le monde du <span>Rubik's Cube</span></h1>
+
+            <p>
+                Apprends à résoudre ton cube, découvre les meilleures
+                formules et entraîne-toi pour battre tes records.
+                Que tu sois débutant ou passionné, CubeMaster est là pour toi !
+            </p>
+
+            <a href="#apprendre" class="button">Commencer à apprendre</a>
+
+            <div class="cube">
+                <div class="red"></div>
+                <div class="blue"></div>
+                <div class="yellow"></div>
+                <div class="green"></div>
+                <div class="white"></div>
+                <div class="red"></div>
+                <div class="orange"></div>
+                <div class="yellow"></div>
+                <div class="blue"></div>
+            </div>
+        </section>
+
+        <section id="apprendre">
+            <h2>Apprends à résoudre ton cube</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Étape 1 : La croix blanche</h3>
+                    <p>
+                        Commence par former une croix blanche.
+                        Aligne aussi les couleurs des arêtes avec
+                        les centres des faces voisines.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Étape 2 : Les coins blancs</h3>
+                    <p>
+                        Place les quatre coins blancs pour terminer
+                        la première face et la première couronne.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Étape 3 : La deuxième couronne</h3>
+                    <p>
+                        Place les quatre arêtes du milieu sans
+                        déranger la face blanche que tu as terminée.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Étape 4 : La face jaune</h3>
+                    <p>
+                        Forme la croix jaune, oriente les coins,
+                        puis termine la dernière couche du cube.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="formules">
+            <h2>Quelques formules utiles</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Le mouvement de base</h3>
+                    <p>
+                        R = face droite<br>
+                        L = face gauche<br>
+                        U = face du haut<br>
+                        D = face du bas<br>
+                        F = face avant<br>
+                        B = face arrière
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Comprendre les symboles</h3>
+                    <p>
+                        R : tourner la face droite d'un quart de tour.<br>
+                        R' : tourner dans le sens inverse.<br>
+                        R2 : tourner de 180°.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Une formule pour débuter</h3>
+                    <p>
+                        R U R' U'<br><br>
+                        Cette petite formule permet de travailler
+                        les mouvements de base et leur enchaînement.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="chrono">
+            <h2>Entraîne-toi avec le chronomètre</h2>
+
+            <div class="timer-box">
+
+                <p>Ton temps de résolution :</p>
+
+                <div id="timer">00:00.00</div>
+
+                <div class="timer-buttons">
+                    <button class="button" id="start">Démarrer</button>
+                    <button class="button secondary" id="stop">Arrêter</button>
+                    <button class="button secondary" id="reset">Réinitialiser</button>
+                </div>
+
+                <p class="record" id="record">
+                    Ton meilleur temps : aucun record
+                </p>
+
+                <h3 style="margin-top: 30px;">Mélange aléatoire</h3>
+
+                <div id="scramble"></div>
+
+                <button class="button secondary" id="newScramble">
+                    Nouveau mélange
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CubeMaster © 2026 - Le Rubik's Cube, c'est tout un art !</p>
+    </footer>
+
+    <script>
+        let startTime = 0;
+        let elapsed = 0;
+        let running = false;
+        let animation;
+
+        let bestTime = null;
+
+        const timer = document.getElementById("timer");
+        const record = document.getElementById("record");
+
+        function formatTime(milliseconds) {
+            const minutes = Math.floor(milliseconds / 60000);
+            const seconds = Math.floor((milliseconds % 60000) / 1000);
+            const centiseconds = Math.floor((milliseconds % 1000) / 10);
+
+            return (
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0") + "." +
+                String(centiseconds).padStart(2, "0")
+            );
+        }
+
+        function updateTimer() {
+            if (!running) return;
+
+            elapsed = performance.now() - startTime;
+            timer.textContent = formatTime(elapsed);
+
+            animation = requestAnimationFrame(updateTimer);
+        }
+
+        document.getElementById("start").addEventListener("click", () => {
+            if (running) return;
+
+            running = true;
+            startTime = performance.now() - elapsed;
+
+            updateTimer();
+        });
+
+        document.getElementById("stop").addEventListener("click", () => {
+            if (!running) return;
+
+            running = false;
+            cancelAnimationFrame(animation);
+
+            if (bestTime === null || elapsed < bestTime) {
+                bestTime = elapsed;
+
+                record.textContent =
+                    "Ton meilleur temps : " + formatTime(bestTime);
+            }
+        });
+
+        document.getElementById("reset").addEventListener("click", () => {
+            running = false;
+            cancelAnimationFrame(animation);
+
+            elapsed = 0;
+            timer.textContent = "00:00.00";
+        });
+
+        function generateScramble() {
+            const moves = ["R", "L", "U", "D", "F", "B"];
+            const directions = ["", "'", "2"];
+
+            let scramble = [];
+            let previous = "";
+
+            for (let i = 0; i < 20; i++) {
+                let move;
+
+                do {
+                    move = moves[Math.floor(Math.random() * moves.length)];
+                } while (move === previous);
+
+                previous = move;
+
+                const direction =
+                    directions[Math.floor(Math.random() * directions.length)];
+
+                scramble.push(move + direction);
+            }
+
+            document.getElementById("scramble").textContent =
+                scramble.join(" ");
+        }
+
+        document.getElementById("newScramble")
+            .addEventListener("click", generateScramble);
+
+        generateScramble();
+    </script>
+
+</body>
+</html>
